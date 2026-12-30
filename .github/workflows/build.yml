@@ -1,0 +1,96 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Mac, os: macos-latest, target: mac, zip: R10-Scan-Mac }
+          - { name: Windows, os: windows-latest, target: windows, zip: R10-Scan-Windows }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test the scanning
+        run: dotnet run --project tests/R10.Tests
+      - name: Test the window
+        run: dotnet run --project tests/R10.App.Tests
+
+      - name: Build the download
+        run: ./package.sh ${{ matrix.target }}
+
+      # The tests use the code. This uses the download itself, as a person would.
+      - name: Start what was built (Mac)
+        if: matrix.target == 'mac'
+        run: |
+          ditto -x -k dist/R10-Scan-Mac.zip try
+          codesign --verify --strict "try/R10 Scan.app"
+          "try/R10 Scan.app/Contents/MacOS/r10scan" --help
+          "try/R10 Scan.app/Contents/MacOS/R10 Scan" & app=$!
+          sleep 10
+          kill -0 $app || { echo "::error::The window closed by itself."; exit 1; }
+          kill $app
+      - name: Start what was built (Windows)
+        if: matrix.target == 'windows'
+        shell: pwsh
+        run: |
+          Expand-Archive dist/R10-Scan-Windows.zip try
+          & "try/R10 Scan/r10scan.exe" --help
+          if ($LASTEXITCODE -ne 0) { throw "r10scan did not start." }
+          $app = Start-Process "try/R10 Scan/R10 Scan.exe" -PassThru
+          Start-Sleep 10
+          $app.Refresh()
+          if ($app.HasExited) { throw "The window closed by itself, code $($app.ExitCode)." }
+          if ($app.MainWindowTitle -eq '') { throw "No window came up." }
+          "Window: $($app.MainWindowTitle)"
+          Stop-Process $app
+
+      - uses: actions/upload-artifact@v7
+        with:
+          archive: false # it is a zip already
+          path: dist/${{ matrix.zip }}.zip
+          if-no-files-found: error
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Put both downloads on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" files/*.zip --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

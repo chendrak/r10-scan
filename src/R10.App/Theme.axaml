@@ -1,0 +1,104 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Two areas: a calm panel for settings, and a dark desk that makes white paper stand out.
+    Amber means "this is the main thing": the Scan button and the picked page. Every state also shows
+    without color, by shape, weight or words.
+  -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="PanelBrush" Color="#F4F2EE" />
+          <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="EdgeBrush" Color="#DDD8CF" />
+          <SolidColorBrush x:Key="WellBrush" Color="#E9E5DD" />
+          <SolidColorBrush x:Key="InkBrush" Color="#1E2833" />
+          <SolidColorBrush x:Key="QuietBrush" Color="#566270" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="PanelBrush" Color="#1B2129" />
+          <SolidColorBrush x:Key="CardBrush" Color="#262E38" />
+          <SolidColorBrush x:Key="EdgeBrush" Color="#3A4450" />
+          <SolidColorBrush x:Key="WellBrush" Color="#161B22" />
+          <SolidColorBrush x:Key="InkBrush" Color="#F1F4F7" />
+          <SolidColorBrush x:Key="QuietBrush" Color="#A9B4C0" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <SolidColorBrush x:Key="DeskBrush" Color="#2C3642" />
+      <SolidColorBrush x:Key="DeskBarBrush" Color="#232C36" />
+      <SolidColorBrush x:Key="DeskEdgeBrush" Color="#3E4A58" />
+      <SolidColorBrush x:Key="AmberBrush" Color="#FFB52E" />
+      <SolidColorBrush x:Key="AmberHoverBrush" Color="#FFC557" />
+      <SolidColorBrush x:Key="AmberPressedBrush" Color="#EFA21A" />
+      <SolidColorBrush x:Key="OnAmberBrush" Color="#1E2833" />
+      <x:Double x:Key="ControlContentThemeFontSize">13</x:Double>
+      <CornerRadius x:Key="ControlCornerRadius">7</CornerRadius>
+
+      <!-- Icons from Lucide (ISC license), on a 24 by 24 grid. -->
+      <StreamGeometry x:Key="IconLeft">M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8 M3 3v5h5</StreamGeometry>
+      <StreamGeometry x:Key="IconRight">M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8 M21 3v5h-5</StreamGeometry>
+      <StreamGeometry x:Key="IconCrop">M6 2v14a2 2 0 0 0 2 2h14 M18 22V8a2 2 0 0 0-2-2H2</StreamGeometry>
+      <StreamGeometry x:Key="IconUp">M5 12l7-7 7 7 M12 19V5</StreamGeometry>
+      <StreamGeometry x:Key="IconDown">M12 5v14 M19 12l-7 7-7-7</StreamGeometry>
+      <StreamGeometry x:Key="IconTrash">M3 6h18 M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6 M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2 M10 11v6 M14 11v6</StreamGeometry>
+      <StreamGeometry x:Key="IconUndo">M9 14L4 9l5-5 M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11</StreamGeometry>
+      <StreamGeometry x:Key="IconClose">M18 6L6 18 M6 6l12 12</StreamGeometry>
+      <StreamGeometry x:Key="IconFolder">M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z</StreamGeometry>
+      <StreamGeometry x:Key="IconDocument">M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4 M10 9H8 M16 13H8 M16 17H8</StreamGeometry>
+      <StreamGeometry x:Key="IconPhoto">M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M11 9a2 2 0 1 1-4 0 2 2 0 0 1 4 0z M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21</StreamGeometry>
+      <StreamGeometry x:Key="IconContrast">M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M12 18a6 6 0 0 0 0-12v12z</StreamGeometry>
+      <StreamGeometry x:Key="IconSave">M12 15V3 M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5</StreamGeometry>
+      <StreamGeometry x:Key="IconScan">M3 7V5a2 2 0 0 1 2-2h2 M17 3h2a2 2 0 0 1 2 2v2 M21 17v2a2 2 0 0 1-2 2h-2 M7 21H5a2 2 0 0 1-2-2v-2 M7 12h10</StreamGeometry>
+      <StreamGeometry x:Key="IconCheck">M20 6L9 17l-5-5</StreamGeometry>
+      <StreamGeometry x:Key="IconPlus">M5 12h14 M12 5v14</StreamGeometry>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="Button">
+    <Setter Property="Cursor" Value="Hand" /><Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Button.soft">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource EdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" /><Setter Property="Padding" Value="10,5" />
+  </Style>
+  <Style Selector="Button.main">
+    <Setter Property="Background" Value="{DynamicResource AmberBrush}" /><Setter Property="Foreground" Value="{DynamicResource OnAmberBrush}" />
+    <Setter Property="FontWeight" Value="Bold" /><Setter Property="FontSize" Value="15" /><Setter Property="Padding" Value="16,11" />
+    <Setter Property="CornerRadius" Value="10" /><Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.main:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource AmberHoverBrush}" /><Setter Property="Foreground" Value="{DynamicResource OnAmberBrush}" /></Style>
+  <Style Selector="Button.main:pressed /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource AmberPressedBrush}" /><Setter Property="Foreground" Value="{DynamicResource OnAmberBrush}" /></Style>
+  <Style Selector="Button.second">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource QuietBrush}" /><Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="14" /><Setter Property="Padding" Value="16,9" />
+    <Setter Property="CornerRadius" Value="10" /><Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <!-- Buttons on the bar above the desk: icon over word. -->
+  <Style Selector="Button.tool">
+    <Setter Property="Background" Value="Transparent" /><Setter Property="Padding" Value="8,6" /><Setter Property="MinWidth" Value="62" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="FontSize" Value="11" />
+  </Style>
+  <Style Selector="Button.tool:disabled /template/ ContentPresenter"><Setter Property="Background" Value="Transparent" /></Style>
+
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource EdgeBrush}" />
+    <Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="12" /><Setter Property="Padding" Value="14,12" />
+  </Style>
+  <Style Selector="TextBlock.head"><Setter Property="FontWeight" Value="Bold" /><Setter Property="FontSize" Value="14" /><Setter Property="Margin" Value="2,0,0,0" /></Style>
+  <Style Selector="TextBlock.label"><Setter Property="FontSize" Value="12" /><Setter Property="Foreground" Value="{DynamicResource QuietBrush}" /><Setter Property="Margin" Value="0,0,0,1" /></Style>
+
+  <Style Selector="ComboBox">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource QuietBrush}" />
+    <Setter Property="Cursor" Value="Hand" /><Setter Property="MinHeight" Value="30" />
+  </Style>
+
+  <!-- Pages on the desk. -->
+  <Style Selector="ListBox.pages"><Setter Property="Background" Value="Transparent" /><Setter Property="Padding" Value="8,8" /></Style>
+  <Style Selector="ListBox.pages > ListBoxItem">
+    <Setter Property="Margin" Value="4,3" /><Setter Property="Padding" Value="6,10,6,6" /><Setter Property="CornerRadius" Value="10" /><Setter Property="BorderThickness" Value="2" /><Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBox.pages > ListBoxItem:selected"><Setter Property="BorderBrush" Value="{DynamicResource AmberBrush}" /><Setter Property="FontWeight" Value="Bold" /></Style>
+  <Style Selector="ListBox.pages > ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ListBox.pages > ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource DeskEdgeBrush}" />
+  </Style>
+</Styles>

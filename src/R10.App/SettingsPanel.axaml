@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:R10.App" xmlns:core="using:R10.Core" x:Class="R10.App.SettingsPanel" x:DataType="app:MainModel"
+             Background="{DynamicResource PanelBrush}" Foreground="{DynamicResource InkBrush}">
+  <DockPanel>
+    <!-- Name and scanner -->
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="18,16,18,12">
+      <Border Width="42" Height="42" CornerRadius="11" Background="{DynamicResource DeskBrush}" TextElement.Foreground="{DynamicResource AmberBrush}">
+        <app:Icon Data="{StaticResource IconScan}" Size="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="R10 Scan" FontSize="18" FontWeight="Bold" />
+        <StackPanel Orientation="Horizontal" Spacing="5" TextElement.Foreground="{DynamicResource QuietBrush}">
+          <app:Icon Data="{StaticResource IconCheck}" Size="13" IsVisible="{Binding IsConnected}" VerticalAlignment="Center" />
+          <app:Icon Data="{StaticResource IconClose}" Size="13" IsVisible="{Binding !IsConnected}" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding EmptyTitle}" FontSize="12" />
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+
+    <!-- What to do -->
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource EdgeBrush}" BorderThickness="0,1,0,0" Padding="18,14,18,18">
+      <StackPanel Spacing="9">
+        <TextBlock Text="{Binding Step}" FontWeight="SemiBold" IsVisible="{Binding IsBusy}" AutomationProperties.LiveSetting="Polite" />
+        <ProgressBar IsIndeterminate="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Foreground="{DynamicResource AmberBrush}" Height="6" CornerRadius="3" />
+        <Button Classes="second" Content="Stop" Command="{Binding StopCommand}" IsVisible="{Binding IsScanning}" HorizontalAlignment="Stretch" />
+        <Button Classes="main" Command="{Binding ScanCommand}" IsVisible="{Binding IsIdle}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding ScanTitle}">
+          <StackPanel Orientation="Horizontal" Spacing="9"><app:Icon Data="{StaticResource IconScan}" Size="18" /><TextBlock Text="{Binding ScanTitle}" /></StackPanel>
+        </Button>
+        <Panel IsVisible="{Binding HasPages}">
+          <Button Classes="second" Command="{Binding SaveCommand}" IsVisible="{Binding IsIdle}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding SaveTitle}">
+            <StackPanel Orientation="Horizontal" Spacing="9"><app:Icon Data="{StaticResource IconSave}" /><TextBlock Text="{Binding SaveTitle}" /></StackPanel>
+          </Button>
+        </Panel>
+      </StackPanel>
+    </Border>
+
+    <ScrollViewer IsEnabled="{Binding IsIdle}">
+      <StackPanel Margin="18,2,18,18" Spacing="8">
+        <TextBlock Classes="head" Text="Shortcut" />
+        <ComboBox ItemsSource="{Binding Shortcuts}" SelectedItem="{Binding ActiveShortcut}" PlaceholderText="Own settings" HorizontalAlignment="Stretch" Padding="12,9" AutomationProperties.Name="Shortcut">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="core:Shortcut">
+              <StackPanel Orientation="Horizontal" Spacing="9">
+                <app:Icon Data="{Binding Converter={x:Static app:ShortcutIcon.Pick}}" Size="17" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" />
+              </StackPanel>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <Button Classes="soft" Command="{Binding AddShortcutCommand}" AutomationProperties.Name="Save as Shortcut">
+            <StackPanel Orientation="Horizontal" Spacing="6"><app:Icon Data="{StaticResource IconPlus}" Size="13" VerticalAlignment="Center" /><TextBlock Text="Save as Shortcut" /></StackPanel>
+          </Button>
+          <Button Classes="soft" Content="Delete Shortcut" Command="{Binding DeleteShortcutCommand}" IsVisible="{Binding CanDeleteShortcut}" />
+        </StackPanel>
+
+        <TextBlock Classes="head" Text="Scan" Margin="2,8,0,0" />
+        <Border Classes="card">
+          <StackPanel Spacing="5">
+            <Grid ColumnDefinitions="96,*"><TextBlock Text="Sides" VerticalAlignment="Center" />
+              <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding SidesIndex}" AutomationProperties.Name="Sides"><ComboBoxItem Content="Both sides" /><ComboBoxItem Content="Front only" /></ComboBox></Grid>
+            <CheckBox Content="Skip blank sides" IsChecked="{Binding SkipBlank}" />
+            <CheckBox Content="Straighten and crop" IsChecked="{Binding Straighten}" />
+            <CheckBox Content="Turn text upright" IsChecked="{Binding AutoRotate}" />
+            <CheckBox Content="Make paper white" IsChecked="{Binding WhitenPaper}" ToolTip.Tip="Turn this off for photos" />
+          </StackPanel>
+        </Border>
+
+        <TextBlock Classes="head" Text="Look" Margin="2,8,0,0" />
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="96,*"><TextBlock Text="Color" VerticalAlignment="Center" />
+              <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding ColorIndex}" AutomationProperties.Name="Color"><ComboBoxItem Content="Color" /><ComboBoxItem Content="Gray" /><ComboBoxItem Content="Black and white" /></ComboBox></Grid>
+            <Grid ColumnDefinitions="96,*"><TextBlock Text="Sharpness" VerticalAlignment="Center" />
+              <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding DpiIndex}" AutomationProperties.Name="Sharpness" ItemsSource="{Binding DpiNames}" /></Grid>
+            <TextBlock Classes="label" Text="{Binding DpiHint}" IsVisible="{Binding HasDpiHint}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <Grid ColumnDefinitions="78,*,34" Height="30"><TextBlock Text="Brightness" VerticalAlignment="Center" />
+              <Slider Grid.Column="1" Minimum="-100" Maximum="100" Value="{Binding Brightness}" Margin="0,-12" VerticalAlignment="Center" AutomationProperties.Name="Brightness" />
+              <TextBlock Grid.Column="2" Text="{Binding Look.Brightness}" TextAlignment="Right" VerticalAlignment="Center" /></Grid>
+            <Grid ColumnDefinitions="78,*,34" Height="30"><TextBlock Text="Contrast" VerticalAlignment="Center" />
+              <Slider Grid.Column="1" Minimum="-100" Maximum="100" Value="{Binding Contrast}" Margin="0,-12" VerticalAlignment="Center" AutomationProperties.Name="Contrast" />
+              <TextBlock Grid.Column="2" Text="{Binding Look.Contrast}" TextAlignment="Right" VerticalAlignment="Center" /></Grid>
+            <CheckBox Content="Hide show-through" IsChecked="{Binding HideShowThrough}" ToolTip.Tip="Hides ink that shines through from the other side" />
+          </StackPanel>
+        </Border>
+
+        <TextBlock Classes="head" Text="File" Margin="2,8,0,0" />
+        <Border Classes="card">
+          <StackPanel Spacing="9">
+            <Grid ColumnDefinitions="96,*"><TextBlock Text="Type" VerticalAlignment="Center" />
+              <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding FormatIndex}" AutomationProperties.Name="Type"><ComboBoxItem Content="PDF" /><ComboBoxItem Content="JPEG" /><ComboBoxItem Content="PNG" /><ComboBoxItem Content="TIFF" /></ComboBox></Grid>
+            <Grid ColumnDefinitions="96,*" IsVisible="{Binding HasQuality}"><TextBlock Text="Quality" VerticalAlignment="Center" />
+              <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding QualityIndex}" AutomationProperties.Name="Quality"><ComboBoxItem Content="Small file" /><ComboBoxItem Content="Standard" /><ComboBoxItem Content="Best" /></ComboBox></Grid>
+            <Grid ColumnDefinitions="96,*" IsVisible="{Binding HasSplit}"><TextBlock Text="Pages per file" VerticalAlignment="Center" />
+              <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding SplitIndex}" AutomationProperties.Name="Pages per file" ItemsSource="{Binding SplitNames}" /></Grid>
+            <CheckBox Content="Searchable text" IsChecked="{Binding Searchable}" IsVisible="{Binding HasText}" />
+            <StackPanel>
+              <TextBlock Classes="label" Text="Save in" />
+              <Button Classes="soft" Command="{Binding ChooseFolderCommand}" ToolTip.Tip="{Binding Folder}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" AutomationProperties.Name="Choose folder">
+                <DockPanel HorizontalSpacing="8"><app:Icon DockPanel.Dock="Left" Data="{StaticResource IconFolder}" /><TextBlock Text="{Binding FolderName}" TextTrimming="CharacterEllipsis" /></DockPanel>
+              </Button>
+            </StackPanel>
+            <StackPanel Spacing="5">
+              <TextBlock Classes="label" Text="File name" />
+              <TextBox Text="{Binding FileNamePattern}" AutomationProperties.Name="File name" />
+              <WrapPanel ItemSpacing="5" LineSpacing="5">
+                <Button Classes="soft" Content="+ Date" Command="{Binding InsertInNameCommand}" CommandParameter="{}{date}" />
+                <Button Classes="soft" Content="+ Time" Command="{Binding InsertInNameCommand}" CommandParameter="{}{time}" />
+                <Button Classes="soft" Content="+ Number" Command="{Binding InsertInNameCommand}" CommandParameter="{}{counter}" />
+                <Button Classes="soft" Content="Reset" Command="{Binding StandardNameCommand}" />
+              </WrapPanel>
+              <TextBlock Classes="label" Text="{Binding FileNameExample, StringFormat='Example: {0}'}" TextWrapping="Wrap" />
+            </StackPanel>
+            <Grid ColumnDefinitions="*,120" IsVisible="{Binding HasCounter}"><TextBlock Text="Next number" VerticalAlignment="Center" />
+              <NumericUpDown Grid.Column="1" Value="{Binding Counter}" Minimum="1" Maximum="99999" FormatString="0" AutomationProperties.Name="Next number" /></Grid>
+            <CheckBox Content="Look at pages before saving" IsChecked="{Binding ReviewFirst}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

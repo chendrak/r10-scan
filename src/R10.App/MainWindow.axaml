@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="using:R10.App" x:Class="R10.App.MainWindow" x:DataType="app:MainModel"
+        Title="R10 Scan" Icon="avares://R10 Scan/Assets/icon.ico" Width="1200" Height="840" MinWidth="1000" MinHeight="600" WindowStartupLocation="CenterScreen" Background="{DynamicResource PanelBrush}">
+  <DockPanel>
+    <NativeMenuBar DockPanel.Dock="Top" />
+    <app:SettingsPanel DockPanel.Dock="Left" Width="330" />
+    <!-- The desk is dark in both themes, so white paper always stands out. -->
+    <ThemeVariantScope RequestedThemeVariant="Dark">
+      <DockPanel Background="{DynamicResource DeskBrush}" TextElement.Foreground="{DynamicResource InkBrush}">
+        <Border DockPanel.Dock="Top" Background="{DynamicResource DeskBarBrush}" Padding="12,6" IsVisible="{Binding HasPages}">
+          <StackPanel Orientation="Horizontal" Spacing="2">
+            <Button Classes="tool" Command="{Binding TurnLeftCommand}" AutomationProperties.Name="Turn Left">
+              <StackPanel Spacing="4"><app:Icon Data="{StaticResource IconLeft}" Size="19" HorizontalAlignment="Center" /><TextBlock Text="Turn Left" HorizontalAlignment="Center" /></StackPanel>
+            </Button>
+            <Button Classes="tool" Command="{Binding TurnRightCommand}" AutomationProperties.Name="Turn Right">
+              <StackPanel Spacing="4"><app:Icon Data="{StaticResource IconRight}" Size="19" HorizontalAlignment="Center" /><TextBlock Text="Turn Right" HorizontalAlignment="Center" /></StackPanel>
+            </Button>
+            <Button Classes="tool" Command="{Binding CropCommand}" AutomationProperties.Name="Crop" ToolTip.Tip="Crop and straighten">
+              <StackPanel Spacing="4"><app:Icon Data="{StaticResource IconCrop}" Size="19" HorizontalAlignment="Center" /><TextBlock Text="Crop" HorizontalAlignment="Center" /></StackPanel>
+            </Button>
+            <Border Width="1" Margin="6,8" Background="{DynamicResource DeskEdgeBrush}" />
+            <Button Classes="tool" Command="{Binding MoveUpCommand}" AutomationProperties.Name="Move Up">
+              <StackPanel Spacing="4"><app:Icon Data="{StaticResource IconUp}" Size="19" HorizontalAlignment="Center" /><TextBlock Text="Move Up" HorizontalAlignment="Center" /></StackPanel>
+            </Button>
+            <Button Classes="tool" Command="{Binding MoveDownCommand}" AutomationProperties.Name="Move Down">
+              <StackPanel Spacing="4"><app:Icon Data="{StaticResource IconDown}" Size="19" HorizontalAlignment="Center" /><TextBlock Text="Move Down" HorizontalAlignment="Center" /></StackPanel>
+            </Button>
+            <Border Width="1" Margin="6,8" Background="{DynamicResource DeskEdgeBrush}" />
+            <Button Classes="tool" Command="{Binding DeleteCommand}" AutomationProperties.Name="Delete">
+              <StackPanel Spacing="4"><app:Icon Data="{StaticResource IconTrash}" Size="19" HorizontalAlignment="Center" /><TextBlock Text="Delete" HorizontalAlignment="Center" /></StackPanel>
+            </Button>
+            <Button Classes="tool" Command="{Binding UndoCommand}" AutomationProperties.Name="Undo" ToolTip.Tip="Undo the last page change">
+              <StackPanel Spacing="4"><app:Icon Data="{StaticResource IconUndo}" Size="19" HorizontalAlignment="Center" /><TextBlock Text="Undo" HorizontalAlignment="Center" /></StackPanel>
+            </Button>
+            <Button Classes="tool" Command="{Binding ClearCommand}" AutomationProperties.Name="Clear All">
+              <StackPanel Spacing="4"><app:Icon Data="{StaticResource IconClose}" Size="19" HorizontalAlignment="Center" /><TextBlock Text="Clear All" HorizontalAlignment="Center" /></StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border DockPanel.Dock="Top" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" Classes="card" Margin="16,14,16,0">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <Button Classes="soft" Content="Open" Click="OpenFile" IsVisible="{Binding Notice.HasFiles, FallbackValue=False}" />
+              <Button Classes="soft" Content="Show in Folder" Click="ShowInFolder" IsVisible="{Binding Notice.HasFiles, FallbackValue=False}" />
+              <Button Classes="soft" Command="{Binding CloseNoticeCommand}" AutomationProperties.Name="Close" ToolTip.Tip="Close"><app:Icon Data="{StaticResource IconClose}" /></Button>
+            </StackPanel>
+            <StackPanel Spacing="2" Margin="0,0,12,0" AutomationProperties.LiveSetting="Polite">
+              <TextBlock Text="{Binding Notice.Title, FallbackValue=''}" FontWeight="Bold" FontSize="14" />
+              <SelectableTextBlock Text="{Binding Notice.Detail, FallbackValue=''}" Foreground="{DynamicResource QuietBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+        <Panel>
+          <app:StartScreen IsVisible="{Binding !HasPages}" />
+          <DockPanel IsVisible="{Binding HasPages}">
+            <app:PageList DockPanel.Dock="Right" Width="176" IsEnabled="{Binding !IsCropping}" />
+            <app:PageView />
+          </DockPanel>
+        </Panel>
+      </DockPanel>
+    </ThemeVariantScope>
+  </DockPanel>
+</Window>

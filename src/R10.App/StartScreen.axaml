@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:R10.App" x:Class="R10.App.StartScreen" x:DataType="app:MainModel">
+  <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10" Margin="24">
+    <!-- The scanner with its lid up and paper going in. -->
+    <Canvas Width="380" Height="270" Margin="0,0,0,10">
+      <Ellipse Canvas.Left="20" Canvas.Top="236" Width="340" Height="26" Fill="#1C242D" />
+      <Border Canvas.Left="80" Canvas.Top="58" Width="220" Height="150" CornerRadius="10,10,0,0" Background="#4A5868" />
+      <Panel IsVisible="{Binding IsConnected}">
+        <Canvas Width="380" Height="270">
+          <Border Canvas.Left="122" Canvas.Top="8" Width="150" Height="180" CornerRadius="3" Background="#D3D8DD" RenderTransform="rotate(3deg)" />
+          <Border Canvas.Left="115" Canvas.Top="6" Width="150" Height="190" CornerRadius="3" Background="#FFFFFF">
+            <StackPanel Margin="18,20" Spacing="10">
+              <Rectangle Width="62" Height="9" RadiusX="2" RadiusY="2" Fill="#2C3642" HorizontalAlignment="Left" />
+              <Rectangle Height="5" RadiusX="2" RadiusY="2" Fill="#B9C1CA" /><Rectangle Height="5" RadiusX="2" RadiusY="2" Fill="#B9C1CA" />
+              <Rectangle Height="5" RadiusX="2" RadiusY="2" Fill="#B9C1CA" Width="80" HorizontalAlignment="Left" />
+              <Rectangle Height="5" RadiusX="2" RadiusY="2" Fill="#B9C1CA" Margin="0,8,0,0" /><Rectangle Height="5" RadiusX="2" RadiusY="2" Fill="#B9C1CA" />
+            </StackPanel>
+          </Border>
+        </Canvas>
+      </Panel>
+      <Border Canvas.Left="50" Canvas.Top="164" Width="280" Height="84" CornerRadius="14" Background="#151B22" BorderBrush="#5A6878" BorderThickness="1" />
+      <Rectangle Canvas.Left="74" Canvas.Top="180" Width="232" Height="5" RadiusX="2.5" RadiusY="2.5" Fill="#FFB52E" IsVisible="{Binding IsConnected}" />
+      <Rectangle Canvas.Left="74" Canvas.Top="180" Width="232" Height="5" RadiusX="2.5" RadiusY="2.5" Fill="#5A6878" IsVisible="{Binding !IsConnected}" />
+      <TextBlock Canvas.Left="76" Canvas.Top="206" Text="R10" FontSize="16" FontWeight="Bold" Foreground="#C5CED8" />
+      <Ellipse Canvas.Left="280" Canvas.Top="205" Width="24" Height="24" Stroke="#C5CED8" StrokeThickness="2" />
+    </Canvas>
+    <TextBlock Text="{Binding StartTitle}" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" />
+    <TextBlock Text="{Binding EmptyDetail}" FontSize="15" Foreground="{DynamicResource QuietBrush}" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="460" />
+  </StackPanel>
+</UserControl>

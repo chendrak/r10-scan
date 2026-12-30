@@ -1,0 +1,9 @@
+bin/
+obj/
+dist/
+dist-*/
+.DS_Store
+# These hold real scanned pages.
+recordings/
+shots/
+*.r10

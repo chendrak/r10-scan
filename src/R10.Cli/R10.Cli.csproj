@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>r10scan</AssemblyName>
+    <RootNamespace>R10.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../R10.Core/R10.Core.csproj" /></ItemGroup>
+</Project>
