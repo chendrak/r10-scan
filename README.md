@@ -8,6 +8,9 @@ A scan app for the Canon imageFORMULA R10, for Mac and Windows. It works without
 
 *The pages in this picture are made up.*
 
+> **Written by AI.** This app was entirely written by Claude, Anthropic's AI model, with human input. A person
+> decided what it should do, tried it with a real scanner, and said what to change.
+
 ## Why this exists
 
 The R10 is a good little scanner. The app that comes with it was the problem.
@@ -131,7 +134,7 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 On a Mac, `./package.sh` builds both downloads. They land in `dist`.
 
-GitHub runs the tests and builds both downloads for every change. Pushing a tag such as `v2.0.0` also puts
+GitHub runs the tests and builds both downloads for every change. Pushing a tag such as `v1.0.0` also puts
 them on the Releases page.
 
 ### Without paper
